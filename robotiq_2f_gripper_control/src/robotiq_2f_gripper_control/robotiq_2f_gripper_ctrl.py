@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 
+from robotiq_2f_gripper_control.msg import Robotiq2FGripper_robot_input as inputMsg
+from robotiq_2f_gripper_control.msg import Robotiq2FGripper_robot_output as outputMsg
+import rospy
 import numpy as np
 
 import roslib
 roslib.load_manifest('robotiq_2f_gripper_control')
 
-import rospy
-from robotiq_2f_gripper_control.msg import Robotiq2FGripper_robot_output as outputMsg
-from robotiq_2f_gripper_control.msg import Robotiq2FGripper_robot_input as inputMsg
 
 class RobotiqCGripper(object):
     def __init__(self):
@@ -51,11 +51,11 @@ class RobotiqCGripper(object):
 
     def get_pos(self):
         po = self.cur_status.gPO
-        return np.clip(0.087/(13.-230.)*(po-230.), 0, 0.087)
+        return np.clip(0.087 / (13. - 230.) * (po - 230.), 0, 0.087)
 
     def get_req_pos(self):
         pr = self.cur_status.gPR
-        return np.clip(0.087/(13.-230.)*(pr-230.), 0, 0.087)
+        return np.clip(0.087 / (13. - 230.) * (pr - 230.), 0, 0.087)
 
     def is_closed(self):
         return self.cur_status.gPO >= 230
@@ -128,9 +128,9 @@ class RobotiqCGripper(object):
         cmd = outputMsg()
         cmd.rACT = 1
         cmd.rGTO = 1
-        cmd.rPR = int(np.clip((13.-230.)/0.087 * pos + 230., 0, 255))
-        cmd.rSP = int(np.clip(255./(0.1-0.013) * (vel-0.013), 0, 255))
-        cmd.rFR = int(np.clip(255./(100.-30.) * (force-30.), 0, 255))
+        cmd.rPR = int(np.clip((13. - 230.) / 0.087 * pos + 230., 0, 255))
+        cmd.rSP = int(np.clip(255. / (0.1 - 0.013) * (vel - 0.013), 0, 255))
+        cmd.rFR = int(np.clip(255. / (100. - 30.) * (force - 30.), 0, 255))
         self.cmd_pub.publish(cmd)
         rospy.sleep(0.1)
         if block:
@@ -159,6 +159,7 @@ class RobotiqCGripper(object):
             return True
         return self.goto(-1.0, vel, force, block=block, timeout=timeout)
 
+
 def main():
     rospy.init_node("robotiq_2f_gripper_ctrl_test")
     gripper = RobotiqCGripper()
@@ -166,14 +167,15 @@ def main():
     if gripper.is_reset():
         gripper.reset()
         gripper.activate()
-    print gripper.close(block=True)
+    print(gripper.close(block=True))
     while not rospy.is_shutdown():
-        print gripper.open(block=False)
+        print(gripper.open(block=False))
         rospy.sleep(0.11)
         gripper.stop()
-        print gripper.close(block=False)
+        print(gripper.close(block=False))
         rospy.sleep(0.1)
         gripper.stop()
+
 
 if __name__ == '__main__':
     main()
