@@ -1,5 +1,30 @@
 # Robotiq
 
+## Fork scope
+
+This repository is a personal ROS 1 fork of the archived
+[`ros-industrial-attic/robotiq`](https://github.com/ros-industrial-attic/robotiq)
+repository.
+
+The default working branch for this fork is `ros1-2f-python3`, based on upstream
+`kinetic-devel` at commit `45196f6`.
+
+Changes in this fork:
+
+- Ported the selected Robotiq 2F gripper Python nodes and modbus helpers for
+  Python 3 usage.
+- Kept the ROS 1 2F gripper workflow used by this workspace.
+- Removed unused Robotiq 3F gripper packages from this fork because they were
+  not needed locally and interfered with `catkin_make` in this setup.
+
+This fork is intended for a local ROS 1 2F gripper setup. It is not a general
+replacement for the upstream Robotiq repository.
+
+## Upstream status
+
+The following status information is retained from the original upstream
+repository for historical context.
+
 ## Status
 
 As of 2021-05-28, it would appear this repository is ***unmaintained***.
@@ -42,4 +67,3 @@ This repo holds source code for all versions > groovy. For those versions <= gro
 
 [ROS wiki]: http://ros.org/wiki/robotiq
 [SVN repo]: https://code.google.com/p/swri-ros-pkg/source/browse
-
